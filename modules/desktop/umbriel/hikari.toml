@@ -184,8 +184,8 @@ XF86AudioRaiseVolume = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0
 XF86AudioLowerVolume = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-", allow_when_locked = true }
 XF86AudioMute = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
 XF86AudioMicMute = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
-XF86MonBrightnessUp = { action = "spawn ddcutil setvcp 10 + 5", allow_when_locked = true }
-XF86MonBrightnessDown = { action = "spawn ddcutil setvcp 10 - 5", allow_when_locked = true }
+XF86MonBrightnessUp = { action = "spawn brightnessctl set +5%", allow_when_locked = true }
+XF86MonBrightnessDown = { action = "spawn brightnessctl set 5%-", allow_when_locked = true }
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+Shift+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }

@@ -203,8 +203,8 @@ binds {
     XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "ddcutil setvcp 10 + 5"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "ddcutil setvcp 10 - 5"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl set +5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl set 5%-"; }
 
     Mod+O repeat=false { toggle-overview; }
 
