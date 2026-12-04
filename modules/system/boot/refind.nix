@@ -3,10 +3,16 @@
     pkgs,
     lib,
     config,
+    inputs,
     ...
   }: let
     host = config.networking.hostName;
     theme = config.custom.refind.theme;
+    # rEFInd was dropped from nixpkgs unstable on 2026-11-24 (880fad8e71,
+    # unmaintained upstream). nixos-25.11 still ships it, so take it from
+    # the stable pin instead of the rolling one.
+    refind =
+      inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.refind;
   in {
     options.custom.refind.theme = lib.mkOption {
       # boot/refind/themes/{theme}
@@ -17,11 +23,11 @@
       # systemd-boot files stay (rEFInd chainloads them). Don't let it own NVRAM.
       boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
 
-      environment.systemPackages = [pkgs.refind pkgs.efibootmgr];
+      environment.systemPackages = [refind pkgs.efibootmgr];
 
       system.activationScripts.refind = lib.stringAfter ["etc"] ''
         mkdir -p /boot/EFI/refind/themes
-        ${pkgs.rsync}/bin/rsync -a ${pkgs.refind}/share/refind/refind_x64.efi /boot/EFI/refind/refind_x64.efi
+        ${pkgs.rsync}/bin/rsync -a ${refind}/share/refind/refind_x64.efi /boot/EFI/refind/refind_x64.efi
         ${pkgs.rsync}/bin/rsync -a ${./refind + "/${host}.conf"} /boot/EFI/refind/refind.conf
         ${pkgs.rsync}/bin/rsync -a --delete \
           ${./refind/themes + "/${theme}"}/ \

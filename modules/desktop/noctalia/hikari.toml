@@ -158,7 +158,6 @@ refresh_minutes = 15
     use_event_reminders = true
 
 [control_center]
-circular_avatar = true
 hidden_tabs = []
 show_avatar_border = true
 show_session_button = true
@@ -506,6 +505,7 @@ enabled = [
 avatar_path = "/home/masaroshi/Downloads/Telegram Desktop/photo_2025-06-07_18-33-07.jpg"
 button_borders = true
 card_borders = true
+circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
